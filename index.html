@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Kelompok 6: Project Based Learning | Matematika Diskrit</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bar"></div>
+<button class="theme" id="th" aria-label="Ganti mode terang atau gelap"><span class="s">☀️</span><span class="m">🌙</span></button>
+<nav><b></b><a href="#alur">Alur</a><a href="#pert">Pertemuan</a><a href="#proyek">Contoh Proyek</a><a href="#lab">Lab Interaktif</a><a href="#penguji">Tanya Jawab</a><a href="#rubrik">Rubrik</a><a href="#tim">Tim</a></nav>
+<header class="hero" id="hero">
+<span class="sym" style="left:8%;top:22%;--d:30">∑</span><span class="sym" style="left:84%;top:18%;--d:-40;--s:3.4rem">∩</span><span class="sym" style="left:16%;top:70%;--d:-20;--s:3rem">G=(V,E)</span><span class="sym" style="left:76%;top:68%;--d:50">∀x</span><span class="sym" style="left:50%;top:10%;--d:-25;--s:2rem">mod</span>
+<span class="tag">MATEMATIKA DISKRIT · </span>
+<h1>Project Based Learning: dari <em>masalah nyata</em> ke solusi matematis</h1>
+<p>Masalah nyata → model matematika → algoritma → program → solusi. Pelajari alurnya, coba simulasinya, dan siapkan presentasi finalmu.</p>
+<a class="btn" href="#alur">Mulai belajar</a>
+</header>
+<main>
+<section id="alur" class="rv"><span class="k">Gambaran besar</span><h2>Pipeline lengkap </h2>
+<p class="lead">Program hanyalah ekspresi akhir dari model. Tidak boleh melompat langsung dari problem ke coding tanpa pemodelan dan algoritma. Klik tiap tahap.</p>
+<div class="pipe" id="pipe"></div><div class="card" id="pdesc"></div>
+<div class="grid" style="margin-top:14px" id="layers"></div></section>
+
+<section id="pert" class="rv"><span class="k">Isi modul</span><h2>Empat pertemuan</h2>
+<p class="lead">. Penilaian akhir lewat Project + Presentation + Demonstration.</p>
+<div class="tabs" id="tabs"></div><div class="grid" id="pcards"></div><div class="out" id="pout"></div></section>
+
+<section id="proyek" class="rv"><span class="k">Inspirasi</span><h2>Lima contoh proyek</h2>
+<p class="lead">Setiap proyek wajib memakai minimal dua konsep. Pilih berdasarkan kebutuhan masalah, bukan karena "sudah dipelajari" atau "kelompok lain memakainya".</p>
+<div class="grid" id="proj"></div>
+<div class="card" style="margin-top:14px;overflow-x:auto"><h3>Matriks pemilihan konsep</h3>
+<table><tr><th>Proyek</th><th>Logika</th><th>Himpunan</th><th>Relasi/Fungsi</th><th>Bilangan</th><th>Graf</th></tr>
+<tr><td>Smart Navigation</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+<tr><td>Rekomendasi MK</td><td>—</td><td>✓</td><td>✓</td><td>—</td><td>—</td></tr>
+<tr><td>Penjadwalan</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>—</td></tr>
+<tr><td>Network Analysis</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+<tr><td>Data Verification</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>—</td></tr></table></div></section>
+
+<section id="lab" class="rv"><span class="k">Coba sendiri</span><h2>Lab interaktif</h2>
+<p class="lead">Empat simulasi dari contoh-contoh di modul.</p>
+<div class="tabs" id="ltabs"></div>
+<div class="card lab" id="l0"><h3>Smart Campus Navigation: Dijkstra</h3><p>Graf G = (V, E, W) dengan V = {R, F, P, L, M}. Bobot jarak (meter) di sini adalah angka contoh buatan sendiri, karena modul hanya menyebut simpul dan sisinya.</p>
+<svg viewBox="0 0 620 320" id="gsvg"></svg>
+<div class="row"><div><label>Titik awal</label><select id="gs"></select></div><div><label>Tujuan</label><select id="ge"></select></div><button class="btn" id="gb">Cari rute</button></div><div class="res" id="gr">Pilih titik awal dan tujuan.</div></div>
+<div class="card lab" id="l1" hidden><h3>Cek bilangan prima: O(n) vs O(√n)</h3><p>Algoritma optimal hanya memeriksa pembagi sampai √n, sesuai sifat matematisnya.</p>
+<div class="row"><div><label>Bilangan n</label><input id="pn" type="number" min="0" value="97"></div></div><div class="res" id="pr"></div>
+<pre>def is_prime(n):
+    if n &lt; 2: return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0: return False
+    return True</pre></div>
+<div class="card lab" id="l2" hidden><h3>Penjadwalan server: KPK</h3><p>Dua server beroperasi periodik. Pertemuan pertama keduanya terjadi pada KPK(a, b).</p>
+<div class="row"><div><label>Server A (menit)</label><input id="ka" type="number" min="1" value="12"></div><div><label>Server B (menit)</label><input id="kb" type="number" min="1" value="18"></div></div><div class="res" id="kr"></div></div>
+<div class="card lab" id="l3" hidden><h3>Rekomendasi mata kuliah: irisan himpunan</h3><p>M = himpunan mata kuliah. Pilih kompetensi mahasiswa (P), lalu lihat M ∩ P.</p>
+<div id="sc"></div><div class="res" id="sr"></div><pre># Python
+M = {"AI","DB","NLP","ML"}
+P = {"Python","Data","AI"}
+print(M &amp; P)   # {'AI'}</pre></div></section>
+
+<section id="penguji" class="rv"><span class="k">Persiapan final</span><h2>Pertanyaan penguji</h2>
+<p class="lead">Setiap anggota harus bisa menjawab secara mandiri. Klik pertanyaan untuk melihat kunci jawabannya.</p><div id="qa"></div></section>
+
+<section id="rubrik" class="rv"><span class="k">Penilaian</span><h2>Rubrik final project</h2>
+<p class="lead">Dirancang mengukur pemahaman seluruh pipeline, bukan sekadar kualitas program.</p>
+<div class="card bars" id="bars"></div>
+<div class="grid" style="margin-top:14px"><div class="card"><h3>⭐⭐⭐ Sangat baik (18–20)</h3><p>Model tepat, variabel terdefinisi jelas, konsep relevan dengan justifikasi kuat, dan langsung bisa diterjemahkan menjadi algoritma efisien.</p></div><div class="card"><h3>⭐⭐ Baik (12–17)</h3><p>Model sebagian besar tepat, variabel cukup jelas, konsep relevan tetapi belum sepenuhnya dimanfaatkan dalam algoritma.</p></div><div class="card"><h3>⭐ Kurang (di bawah 12)</h3><p>Konsep hanya disebut secara verbal, tidak digunakan konkret dalam model, atau tidak terhubung dengan algoritma yang diimplementasikan.</p></div></div></section>
+
+<section class="rv"><span class="k">Rangkuman</span><h2>Empat prinsip utama</h2><div class="grid" style="margin-top:16px" id="pr4"></div></section>
+<section id="tim" class="rv"><span class="k">Tim penyusun</span><h2>Anggota Kelompok 6</h2><p class="lead">Matematika Diskrit · Project Based Learning</p><div class="team"><div class="card mem"><div class="av"><span class="eye"><i class="pu"></i></span><span class="eye"><i class="pu"></i></span></div><h3>Syaddad Naseer</h3><div class="nim">NIM 260306047</div><span class="role ketua">Ketua Kelompok</span></div><div class="card mem"><div class="av"><span class="eye"><i class="pu"></i></span><span class="eye"><i class="pu"></i></span></div><h3>Lulu Annisa</h3><div class="nim">NIM 260306011</div><span class="role">Anggota Kelompok</span></div><div class="card mem"><div class="av"><span class="eye"><i class="pu"></i></span><span class="eye"><i class="pu"></i></span></div><h3>Muhammad Dafan Arsenal Ramadhan</h3><div class="nim">NIM 260306074</div><span class="role">Anggota Kelompok</span></div><div class="card mem"><div class="av"><span class="eye"><i class="pu"></i></span><span class="eye"><i class="pu"></i></span></div><h3>Intan Laila Fitri</h3><div class="nim">NIM 260306065</div><span class="role">Anggota Kelompok</span></div></div></section>
+</main>
+<footer>Dirangkum dari "Kelompok 6 — Project Based Learning", Matematika Diskrit. Bobot jarak pada simulasi Dijkstra adalah angka contoh.</footer>
+<script src="script.js"></script>
+</body>
+</html>
