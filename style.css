@@ -63,4 +63,6 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 16px 5
 @keyframes lnin{from{opacity:0;transform:translateX(-10px)}}
 .tc{color:var(--muted);font-style:italic}.ts{color:var(--ok)}.tk{color:var(--acc);font-weight:600}.tn{color:#c58a00}.tf{color:#2f7bc0}
 .term{background:#14110f;border-radius:12px;padding:12px 14px}.term .tl{color:#9aa0a6;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
-.term pre{background:none;color:#8ef0b0;margin:0;padding:0;white-space:pre-wrap}
+.term pre{background:none;color:#8ef0b0;margin:0;padding:0;white-space:pre-wrap}#cin input{min-width:210px}
+.term pre.idle{color:#8d8a86;font-style:italic}
+.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}.ghost:hover{box-shadow:none}
