@@ -113,4 +113,140 @@ var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot
 a.style.transform='translate('+(dx/d*k*6)+'px,'+(dy/d*k*6)+'px)';
 [].forEach.call(a.querySelectorAll('.pu'),function(p){p.style.transform='translate('+(dx/d*4)+'px,'+(dy/d*4)+'px)'})})
 },{passive:true})}
+
+/* ===== kode python ===== */
+var CODES=[
+{n:'Dijkstra',f:'dijkstra',d:'Rute terpendek antar gedung kampus. Graf G = (V, E, W) disimpan sebagai dictionary adjacency list berbobot, lalu dicari dengan algoritma Dijkstra memakai antrean prioritas.',c:`import heapq
+
+# Model: G = (V, E, W), bobot dalam meter (angka contoh)
+graph = {
+    "R": {"F": 120, "P": 200},
+    "F": {"R": 120, "L": 150},
+    "P": {"R": 200, "L": 90},
+    "L": {"F": 150, "P": 90, "M": 80},
+    "M": {"L": 80},
+}
+
+def dijkstra(graph, start, goal):
+    dist = {v: float("inf") for v in graph}
+    prev = {}
+    dist[start] = 0
+    pq = [(0, start)]
+    while pq:
+        d, u = heapq.heappop(pq)
+        if d > dist[u]:
+            continue
+        if u == goal:
+            break
+        for v, w in graph[u].items():
+            nd = d + w
+            if nd < dist[v]:
+                dist[v] = nd
+                prev[v] = u
+                heapq.heappush(pq, (nd, v))
+    path, node = [], goal
+    while node != start:
+        if node not in prev:
+            return None, float("inf")
+        path.append(node)
+        node = prev[node]
+    path.append(start)
+    return path[::-1], dist[goal]
+
+route, total = dijkstra(graph, "R", "M")
+print("Rute:", " -> ".join(route))
+print("Total jarak:", total, "m")`,o:'Rute: R -> F -> L -> M\nTotal jarak: 350 m'},
+{n:'Bilangan prima',f:'prima',d:'Cek bilangan prima yang hanya memeriksa pembagi sampai akar n, sehingga kompleksitasnya O(√n), bukan O(n).',c:`def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+for n in [2, 7, 10, 1, 0, 97]:
+    print(n, "->", "Prima" if is_prime(n) else "Bukan prima")`,o:'2 -> Prima\n7 -> Prima\n10 -> Bukan prima\n1 -> Bukan prima\n0 -> Bukan prima\n97 -> Prima'},
+{n:'KPK server',f:'kpk',d:'Penjadwalan dua server periodik. Pertemuan pertama keduanya terjadi pada KPK dari kedua periode.',c:`from math import gcd
+
+def kpk(a, b):
+    return a * b // gcd(a, b)
+
+a, b = 12, 18
+l = kpk(a, b)
+print(f"KPK({a}, {b}) = {l} menit")
+print("Server bertemu pada menit:", [l * i for i in range(1, 6)])`,o:'KPK(12, 18) = 36 menit\nServer bertemu pada menit: [36, 72, 108, 144, 180]'},
+{n:'Himpunan',f:'himpunan',d:'Rekomendasi mata kuliah memakai operasi himpunan. M adalah himpunan mata kuliah, P adalah kompetensi mahasiswa.',c:`M = {"AI", "DB", "NLP", "ML"}
+P = {"Python", "Data", "AI"}
+
+print("M ∩ P =", M & P)
+print("M ∪ P =", sorted(M | P))
+print("M − P =", sorted(M - P))`,o:"M ∩ P = {'AI'}\nM ∪ P = ['AI', 'DB', 'Data', 'ML', 'NLP', 'Python']\nM − P = ['DB', 'ML', 'NLP']"},
+{n:'Struktur modular',f:'main',d:'Kerangka main.py: setiap fungsi memetakan satu lapisan pipeline (input, model, algoritma, proses, output) sehingga bisa diuji sendiri.',c:`def input_data():
+    return int(input("Masukkan bilangan n: "))
+
+def mathematical_model(n):
+    # n prima jika n > 1 dan tidak ada d (2 <= d <= akar n) dengan n mod d = 0
+    batas = int(n ** 0.5) if n >= 0 else 0
+    return {"n": n, "batas": batas}
+
+def algorithm(model):
+    n, batas = model["n"], model["batas"]
+    if n < 2:
+        return False
+    for d in range(2, batas + 1):
+        if n % d == 0:
+            return False
+    return True
+
+def process(n):
+    return algorithm(mathematical_model(n))
+
+def output(n, hasil):
+    print(f"{n} adalah", "bilangan prima" if hasil else "bukan bilangan prima")
+
+def main():
+    n = input_data()
+    output(n, process(n))
+
+if __name__ == "__main__":
+    main()`,o:'Masukkan bilangan n: 97\n97 adalah bilangan prima'},
+{n:'Test case',f:'testing',d:'Tabel pengujian sistematis: positive, boundary, dan negative (input tidak valid) dengan perbandingan expected dan actual.',c:`def is_prime(n):
+    if n < 2:
+        return False
+    for i in range(2, int(n ** 0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+
+def safe_is_prime(x):
+    try:
+        return is_prime(int(x))
+    except ValueError:
+        return "Input tidak valid"
+
+tests = [
+    ("T1 positive", "7", True),
+    ("T2 boundary", "1", False),
+    ("T3 negative", "ABC", "Input tidak valid"),
+]
+
+for nama, data, expected in tests:
+    actual = safe_is_prime(data)
+    status = "Pass" if actual == expected else "Fail"
+    print(f"{nama}: input={data}, expected={expected}, actual={actual} -> {status}")`,o:'T1 positive: input=7, expected=True, actual=True -> Pass\nT2 boundary: input=1, expected=False, actual=False -> Pass\nT3 negative: input=ABC, expected=Input tidak valid, actual=Input tidak valid -> Pass'}
+];
+var cRE=/(#.*$)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|\b(def|return|if|else|elif|for|while|in|import|from|continue|break|not|and|or|print|True|False|None|try|except|is)\b|\b(\d+\.?\d*)\b|\b([A-Za-z_]\w*)(?=\()/gm;
+function cEsc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function cHl(src){var out='',last=0,m;cRE.lastIndex=0;while((m=cRE.exec(src))){out+=cEsc(src.slice(last,m.index));var k=m[1]?'c':m[2]?'s':m[3]?'k':m[4]?'n':'f';out+='<span class="t'+k+'">'+cEsc(m[0])+'</span>';last=cRE.lastIndex}return out+cEsc(src.slice(last))}
+var ctabs=$('ctabs'),cur=0;
+CODES.forEach(function(x,i){x.c=x.c.replace(/\r/g,'');x.o=x.o.replace(/\r/g,'');var b=el('button','tab',x.n);b.onclick=function(){cShow(i)};ctabs.appendChild(b)});
+function cShow(i){var x=CODES[i];cur=i;[].forEach.call(ctabs.children,function(b,j){b.classList.toggle('on',i===j)});
+$('cname').textContent='kode_'+x.f+'.py';$('cdesc').textContent=x.d;
+$('cbody').innerHTML=cHl(x.c).split('\n').map(function(l,k){return '<span class="ln" style="--i:'+Math.min(k,40)+'">'+l+'</span>'}).join('');
+$('cout').textContent=x.o;var t=document.querySelector('.term');t.style.animation='none';void t.offsetWidth;t.style.animation='rise .6s .3s backwards'}
+cShow(0);
+$('ccopy').onclick=function(){var b=this,txt=CODES[cur].c;
+function done(){b.textContent='Tersalin ✓';setTimeout(function(){b.textContent='Salin kode'},1600)}
+function fb(){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(ta)}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fb)}else{fb()}};
 })();
